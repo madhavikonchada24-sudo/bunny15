@@ -1,0 +1,199 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Birthday Surprise ❤️</title>
+    <link rel="stylesheet" href="music.css">
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            text-align:center;
+            background:rgb(232, 192, 255);
+            padding-top:50px;
+        }
+
+        input, button{
+            padding:10px;
+            font-size:18px;
+            margin:10px;
+        }
+
+        .love{
+            color:red;
+            font-size:22px;
+            margin-top:20px;
+        }
+
+        #page2, #page3, #page4{
+            display:none;
+        }
+
+        img{
+            width:250px;
+            border-radius:15px;
+            margin:10px;
+        }
+
+        #counter{
+            font-size:30px;
+            color:#ff0066;
+            font-weight:bold;
+            margin-top:20px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- PAGE 1 -->
+    <div id="page1">
+        <h1> 𝔈𝔫𝔱𝔢𝔯 𝔞 𝔰𝔭𝔢𝔠𝔦𝔞𝔩 𝔡𝔞𝔱𝔢 𝔦𝔫 𝔬𝔲𝔯 𝔩𝔦𝔣𝔢 🖤🩵</h1>
+
+        <input type="date" id="dob">
+        <br>
+
+        <button onclick="checkDOB()">Submit ❤️</button>
+
+        <div id="warning" class="love"></div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div id="page2">
+        <h1>🩵🖤 Hi Nannaaa 🐣</h1>
+
+        <h2>You are safe now 😉😘</h2>
+
+        <p class="love">
+            You are very special to me ❤️<br><br>
+            Happy Birthday Bunny 🥰🎂
+        </p>
+
+        <button onclick="showPage3()">Open Surprise 🎁</button>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div id="page3">
+
+        <h1>❤️ Our Memories ❤️</h1>
+
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+
+        <br><br>
+
+       <audio id="bgMusic" loop>
+        <source src="ve.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="musicBtn" onclick="toggleMusic()">
+        ▶️ Play Music
+    </button>
+
+        <p class="love">
+            No matter what happens,<br>
+            you will always be special to me ❤️<br><br>
+
+            Thank you for all the memories 🥰<br>
+            Happy Birthday Nannaaa 🐣🎂❤️
+        </p>
+
+        <button onclick="showPage4()">Our Journey ❤️</button>
+
+    </div>
+
+    <!-- PAGE 4 -->
+    <div id="page4">
+
+        <h1>❤️ Our Journey ❤️</h1>
+
+        <h2>Since 12 Aug 2023 💕</h2>
+
+        <div id="counter"></div>
+
+        <p class="love">
+            Every second with you is special ❤️
+        </p>
+
+    </div>
+
+    <script>
+
+        function checkDOB() {
+
+            let dob = document.getElementById("dob").value;
+
+            let correctDOB = "2023-08-12";
+
+            if(dob === correctDOB){
+
+    saveAnswer(dob, true);
+
+    document.getElementById("page1").style.display = "none";
+    document.getElementById("page2").style.display = "block";
+}
+            else{
+
+    saveAnswer(dob, false);
+
+    document.getElementById("warning").innerHTML =
+    "choose correct one amma 🙄 ❤️";
+}
+        }
+
+        
+        function showPage3(){
+
+    document.getElementById("page2").style.display = "none";
+    document.getElementById("page3").style.display = "block";
+
+    const music = document.getElementById("bgMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    music.play();
+    musicBtn.innerHTML = "⏸️ Pause Music";
+    }
+
+
+        function showPage4(){
+            document.getElementById("page3").style.display = "none";
+            document.getElementById("page4").style.display = "block";
+
+            updateCounter();
+            setInterval(updateCounter, 1000);
+        }
+
+        function updateCounter(){
+
+            let startDate = new Date("2023-08-12T00:00:00");
+            let now = new Date();
+
+            let diff = now - startDate;
+
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            let minutes = Math.floor((diff / (1000 * 60)) % 60);
+            let seconds = Math.floor((diff / 1000) % 60);
+
+            document.getElementById("counter").innerHTML =
+                days + " Days ❤️ " +
+                hours + " Hours ❤️ " +
+                minutes + " Minutes ❤️ " +
+                seconds + " Seconds ❤️";
+        }
+
+    </script>
+
+<div id="hearts-container"></div>
+
+<script src="music.js"></script>
+
+<script type="module" src="firebase.js"></script>
+
+</body>
+</html>
+
+</body>
+</html>
+```
